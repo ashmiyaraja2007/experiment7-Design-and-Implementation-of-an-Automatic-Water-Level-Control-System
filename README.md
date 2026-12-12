@@ -113,9 +113,64 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 ---
 
 ## Program
+~~~
+#define SENSOR_PIN A0
 
+int adcValue;
+float waterLevel;
+String status;
+
+void setup()
+{
+  Serial.begin(115200);
+  analogReadResolution(12);
+
+  Serial.println("WATER LEVEL INDICATOR");
+  Serial.println("----------------------");
+}
+
+void loop()
+{
+  // Read analog value
+  adcValue = analogRead(SENSOR_PIN);
+
+  // Convert ADC value into percentage
+  waterLevel = (adcValue * 100.0) / 4095.0;
+
+  // Check water level
+  if (waterLevel <= 30)
+  {
+    status = "LOW";
+  }
+  else if (waterLevel <= 70)
+  {
+    status = "MEDIUM";
+  }
+  else
+  {
+    status = "HIGH";
+  }
+
+  // Display output
+  Serial.print("ADC Value: ");
+  Serial.println(adcValue);
+
+  Serial.print("Water Level: ");
+  Serial.print(waterLevel, 1);
+  Serial.println("%");
+
+  Serial.print("Status: ");
+  Serial.println(status);
+
+  Serial.println("----------------------");
+
+  delay(1000);
+}
+~~~
 
 ## Circuit Connections
+<img width="948" height="589" alt="image" src="https://github.com/user-attachments/assets/e01be0e8-bb59-4728-9d1b-70349f169f38" />
+
 
 ### Potentiometer
 
@@ -175,7 +230,8 @@ GND  ---| GND                |
 
 ---
 
-## Expected Output
+## Output
+<img width="930" height="266" alt="image" src="https://github.com/user-attachments/assets/4d95d3c4-9f22-45bd-9d33-4c183ade5171" />
 
 ### Low Water Level
 
